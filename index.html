@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Sleep Journal</title>
 <style>
-:root{--bg:#f3f1f8;--card:#fff;--ink:#1f2140;--muted:#6b6e8e;--line:#e3e1ee;--accent:#5b5fc7;--deep:#2a2d6b;--q1:#e5736b;--q2:#f0a35e;--q3:#f3d36b;--q4:#9ad4a8;--q5:#4fb286;--surf:#fff;--cell:#f7f6fb;--track:#e8e6f1;--tabon:#eceefb;--shadow:var(--shadow);--onacc:#fff;--bad-bg:#fbe0dd;--bad-fg:#9b2c24;--good-bg:#dcf2e4;--good-fg:#1e6a43;--warn-bg:#fdf0dd;--warn-fg:#7a3a00;--big-bg:#e9f6ef;--toast:#1f2140;color-scheme:light dark}
+:root{--bg:#f3f1f8;--card:#fff;--ink:#1f2140;--muted:#5d6082;--line:#e3e1ee;--accent:#5b5fc7;--deep:#2a2d6b;--q1:#e5736b;--q2:#f0a35e;--q3:#f3d36b;--q4:#9ad4a8;--q5:#4fb286;--surf:#fff;--cell:#f7f6fb;--track:#e8e6f1;--tabon:#eceefb;--shadow:var(--shadow);--onacc:#fff;--bad-bg:#fbe0dd;--bad-fg:#9b2c24;--good-bg:#dcf2e4;--good-fg:#1e6a43;--warn-bg:#fdf0dd;--warn-fg:#7a3a00;--big-bg:#e9f6ef;--toast:#1f2140;color-scheme:light dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 button{color:var(--ink)}
 html,body{margin:0}
@@ -29,18 +29,18 @@ main{max-width:620px;margin:0 auto;padding:14px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 10px}
 .faces{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .face{border:2px solid var(--line);background:var(--surf);border-radius:14px;padding:8px 0 6px;font-size:26px;line-height:1.1}
-.face small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.face small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 .face.on{border-color:var(--ink)}
 .face[data-q="1"].on{background:var(--q1)}.face[data-q="2"].on{background:var(--q2)}.face[data-q="3"].on{background:var(--q3)}.face[data-q="4"].on{background:var(--q4)}.face[data-q="5"].on{background:var(--q5)}
 .face.on small{color:var(--ink)}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.link{background:none;border:0;color:var(--accent);font-weight:600;padding:8px 2px}
+.link{background:none;border:0;color:var(--accent);font-weight:600;padding:8px 2px;min-height:44px}
 .monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .monthbar b{font-size:17px}
-.nav{background:var(--bg);border:0;border-radius:10px;width:40px;height:36px;font-size:18px}
+.nav{background:var(--bg);border:0;border-radius:12px;width:44px;height:44px;font-size:20px}
 .nav:disabled{opacity:.35}
 .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.dow div{text-align:center;font-size:11px;color:var(--muted);padding-bottom:2px}
+.dow div{text-align:center;font-size:12px;color:var(--muted);padding-bottom:2px}
 .cell{aspect-ratio:1/1;border:0;border-radius:11px;background:var(--cell);position:relative;font-size:14px;padding:0;display:flex;align-items:flex-start;justify-content:flex-start;overflow:hidden}
 .cell span{position:absolute;top:5px;left:7px;font-size:12px;opacity:.75}
 .cell i{position:absolute;bottom:8px;right:6px;font-style:normal;font-size:13px}
@@ -51,7 +51,7 @@ main{max-width:620px;margin:0 auto;padding:14px}
 .cell.q1,.cell.q2,.cell.q3,.cell.q4,.cell.q5{color:#1f2140}
 .cell.q1{background:var(--q1)}.cell.q2{background:var(--q2)}.cell.q3{background:var(--q3)}.cell.q4{background:var(--q4)}.cell.q5{background:var(--q5)}
 .cell.today{outline:3px solid var(--deep);outline-offset:1px}
-.cell em{font-style:normal;font-weight:700;font-size:17px;margin:auto}
+.cell em{font-style:normal;position:absolute;top:4px;right:5px;font-size:15px;line-height:1}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;align-items:center}
 .legend b{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
 .legend.l2{margin-top:6px}
@@ -89,7 +89,7 @@ nav.tabs button.on{color:var(--accent);font-weight:650;border-color:var(--accent
 .field{margin-bottom:12px}
 .field label,.lab{display:block;font-size:13px;font-weight:650;margin-bottom:5px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{border:1.5px solid var(--line);background:var(--surf);border-radius:18px;padding:7px 12px;font-size:14px}
+.chip{border:1.5px solid var(--line);background:var(--surf);border-radius:20px;padding:8px 13px;font-size:14px;min-height:40px}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
 .chip.good.on{background:var(--q5);border-color:var(--q5);color:#1f2140}
 .grp{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:12px 0 6px}
@@ -97,7 +97,7 @@ nav.tabs button.on{color:var(--accent);font-weight:650;border-color:var(--accent
 input[type=time],select,textarea{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:11px;background:var(--surf);color:var(--ink)}
 textarea{min-height:76px;resize:vertical}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
-.seg button{border:1.5px solid var(--line);background:var(--surf);border-radius:11px;padding:9px 2px;font-size:13px}
+.seg button{border:1.5px solid var(--line);background:var(--surf);border-radius:11px;padding:9px 2px;font-size:13px;min-height:44px}
 .seg button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
 .stepper{display:flex;align-items:center;gap:12px}
 .stepper button{width:40px;height:40px;border-radius:12px;border:0;background:var(--surf);font-size:22px;border:1.5px solid var(--line)}
@@ -147,6 +147,61 @@ details.cat .field{margin-bottom:12px}
 .whyhead .big{font-size:34px}
 @media (prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}}
 
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel:focus{outline:none}
+/* motion */
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes breath{0%,100%{transform:scale(.62)}40%{transform:scale(1)}}
+@keyframes tIn{0%{opacity:0}4%,36%{opacity:1}40%,100%{opacity:0}}
+@keyframes tOut{0%,40%{opacity:0}44%,96%{opacity:1}100%{opacity:0}}
+.sheet:not(.hide){animation:fadeIn .22s ease-out}
+.sheet:not(.hide) .panel{animation:slideUp .34s cubic-bezier(.2,.8,.2,1)}
+#viewCal:not(.hide),#viewIns:not(.hide){animation:fadeUp .3s ease-out}
+.face,.chip,.seg button,.btn,nav.tabs button{transition:transform .12s,background-color .18s,border-color .18s}
+.face:active,.chip:active,.seg button:active,.btn:active,nav.tabs button:active{transform:scale(.96)}
+.face.pop{animation:pop .3s ease-out}
+#whyBody>*{animation:fadeUp .5s ease-out both}
+#whyBody>*:nth-child(2){animation-delay:.08s}#whyBody>*:nth-child(3){animation-delay:.16s}#whyBody>*:nth-child(4){animation-delay:.24s}#whyBody>*:nth-child(5){animation-delay:.32s}#whyBody>*:nth-child(6){animation-delay:.4s}#whyBody>*:nth-child(7){animation-delay:.48s}#whyBody>*:nth-child(n+8){animation-delay:.56s}
+/* readout hero and breathing */
+.whyhero{text-align:center;border-radius:20px;padding:20px 14px 16px;margin-bottom:12px;background:var(--surf);background:linear-gradient(165deg,color-mix(in srgb,var(--hc) 32%,var(--surf)),var(--surf) 90%)}
+.whyhero .big{font-size:56px;line-height:1;display:inline-block;animation:pop .6s .15s both}
+.whyhero h3{margin:8px 0 2px;font-size:20px}
+.whyhero .sub{margin:0}
+.breathe{text-align:center}
+.breathe .bbox{padding:4px 0 2px}
+.breathe .orb{width:120px;height:120px;border-radius:50%;margin:14px auto 8px;background:var(--accent);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 50%,#fff),var(--accent));opacity:.85;animation:breath 10s ease-in-out infinite}
+.breathe .cue{position:relative;height:24px;font-weight:650}
+.breathe .cue span{position:absolute;left:0;right:0;opacity:0}
+.breathe .cue .ci{animation:tIn 10s infinite}
+.breathe .cue .co{animation:tOut 10s infinite}
+/* welcome */
+.welcome{text-align:center;padding-top:24px}
+.welcome .wemoji{font-size:64px;line-height:1;display:inline-block;animation:pop .6s both}
+.welcome h3{font-size:22px;margin:12px 0 6px}
+.welcome p{color:var(--muted);font-size:15px;margin:0 8px 16px;line-height:1.45}
+.wdots{display:flex;gap:7px;justify-content:center;margin:4px 0 14px}
+.wdots span{width:8px;height:8px;border-radius:4px;background:var(--line)}
+.wdots span.on{background:var(--accent);width:22px}
+.wbtns{display:flex;gap:10px;align-items:center}
+.wbtns .btn{flex:1}
+/* insights */
+.seg.mini{display:flex;gap:4px;flex:0 0 auto}
+.seg.mini button{padding:4px 10px;font-size:12px;min-height:36px}
+.trend svg{width:100%;height:auto;display:block;margin-top:6px}
+.hm{display:grid;grid-template-columns:14px repeat(12,1fr);gap:4px;align-items:center;margin-top:8px}
+.hm .hl{font-size:10px;color:var(--muted);text-align:center}
+.hm .hc{aspect-ratio:1/1;border-radius:5px;background:var(--cell)}
+.hm .hc.nf{background:none}
+.best .bh{display:flex;gap:12px;align-items:center;margin:6px 0 8px}
+.best .bh .big{font-size:40px;line-height:1}
+.best .bh b{display:block;font-size:16px}
+@media (prefers-contrast:more){:root{--line:#8a8db0;--muted:#40436a}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.breathe .orb{transform:scale(.8)}.breathe .cue{display:none}}
 @media (prefers-color-scheme:dark){
 :root{--bg:#12131f;--card:#1c1e30;--surf:#1c1e30;--ink:#e8e9f6;--muted:#9fa2c4;--line:#34375a;--accent:#8c90f0;--deep:#c9ccff;--cell:#26283e;--track:#2f3250;--tabon:#2b2e5c;--shadow:rgba(0,0,0,.45);--onacc:#12131f;--bad-bg:#4a2523;--bad-fg:#ffb3ac;--good-bg:#1f4030;--good-fg:#9fe0bb;--warn-bg:#47331a;--warn-fg:#ffd9a0;--big-bg:#1b3328;--toast:#33365a}
 header{background:linear-gradient(135deg,#1b1d45,#2e3182)}
@@ -155,6 +210,7 @@ details.cat[open]>summary,details.cat .body{background:var(--surf);background:co
 .cell.empty{background:none}
 .cell .mm{text-shadow:0 0 4px rgba(255,255,255,.75)}
 }
+@media (prefers-color-scheme:dark) and (prefers-contrast:more){:root{--line:#7a7ea8;--muted:#c9ccee}}
 </style>
 </head>
 <body>
@@ -194,18 +250,19 @@ details.cat[open]>summary,details.cat .body{background:var(--surf);background:co
       <p class="note" id="moonNext" style="margin-top:8px"></p>
       <div class="stats" id="monthStats"></div>
       <p class="note">Each day shows the night that ended that morning. Moon marks show the dates of full and new moons, including upcoming ones. Tap any past day to log or edit it and to see where you were in your cycle that night.</p>
+      <button class="link" id="tour" type="button">How this app works</button>
     </div>
   </section>
 
   <section id="viewIns" class="hide"></section>
 </main>
 
-<nav class="tabs">
+<nav class="tabs" aria-label="Main">
   <button id="tabCal" class="on" type="button"><b>&#128197;</b>Calendar</button>
   <button id="tabIns" type="button"><b>&#128161;</b>Insights</button>
 </nav>
 
-<div class="sheet hide" id="sheet" role="dialog" aria-modal="true">
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="panel" id="panel">
     <div class="row" style="margin-bottom:10px">
       <div><h3 id="sheetTitle"></h3><div class="sub" id="sheetSub" style="margin:2px 0 0"></div><div class="ctx" id="ctx"></div></div>
@@ -257,14 +314,16 @@ details.cat[open]>summary,details.cat .body{background:var(--surf);background:co
   </div>
 </div>
 
-<div class="sheet hide" id="whySheet" role="dialog" aria-modal="true">
+<div class="sheet hide" id="whySheet" role="dialog" aria-modal="true" aria-label="About last night">
   <div class="panel" id="whyPanel">
     <div id="whyBody"></div>
     <div class="actions"><button class="btn" id="whyDone" type="button">Done</button></div>
   </div>
 </div>
 
-<div id="toast"></div>
+<div class="sheet hide" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle"><div class="panel welcome" id="wPanel"></div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -528,9 +587,10 @@ function renderCal() {
     if (e && e.quality) { cls += " q" + e.quality; qs.push(e.quality); if (e.quality <= 2) poor++; }
     if (ds === t) cls += " today";
     if (ds > t) cls += " future";
-    var b = el("button", { "class": cls, type: "button", "data-d": ds, "aria-label": MONTHS[m] + " " + i }, [el("span", { text: String(i) })]);
-    if (e && e.melatonin) b.appendChild(el("i", { text: "☾" }));
-    if (evMap[ds]) b.appendChild(el("div", { "class": "mm", text: evMap[ds] === "full" ? "\uD83C\uDF15" : "\uD83C\uDF11" }));
+    var b = el("button", { "class": cls, type: "button", "data-d": ds, "aria-label": DAYS[new Date(y, m, i).getDay()] + ", " + MONTHS[m] + " " + i + (ds === t ? ", today" : "") + (e && e.quality ? ", " + FACES[e.quality - 1][2] : (ds > t ? "" : ", not logged")) + (evMap[ds] ? (evMap[ds] === "full" ? ", full moon" : ", new moon") : "") }, [el("span", { "aria-hidden": "true", text: String(i) })]);
+    if (e && e.quality) b.appendChild(el("em", { "aria-hidden": "true", text: FACES[e.quality - 1][1] }));
+    if (e && e.melatonin) b.appendChild(el("i", { "aria-hidden": "true", text: "☾" }));
+    if (evMap[ds]) b.appendChild(el("div", { "class": "mm", "aria-hidden": "true", text: evMap[ds] === "full" ? "\uD83C\uDF15" : "\uD83C\uDF11" }));
     grid.appendChild(b);
   }
   var lg = $("legend2"); lg.innerHTML = "";
@@ -567,7 +627,7 @@ function renderNudge() {
   var chips = el("div", { "class": "nudge-chips" });
   miss.slice(0, 4).forEach(function (ds) {
     var p = parseYmd(ds);
-    chips.appendChild(el("button", { "class": "chip", type: "button", "data-d": ds, text: DOW3[p.getDay()] + " " + MONTHS[p.getMonth()].slice(0, 3) + " " + p.getDate() }));
+    chips.appendChild(el("button", { "class": "chip act", type: "button", "data-d": ds, text: DOW3[p.getDay()] + " " + MONTHS[p.getMonth()].slice(0, 3) + " " + p.getDate() }));
   });
   box.appendChild(chips);
   box.appendChild(el("button", { "class": "link", type: "button", id: "nudgeNo", text: "Not today" }));
@@ -577,7 +637,7 @@ function renderQuick() {
   var box = $("quickFaces"); box.innerHTML = "";
   FACES.forEach(function (f) {
     var on = e && e.quality === +f[0];
-    box.appendChild(el("button", { "class": "face" + (on ? " on" : ""), type: "button", "data-q": f[0] }, [f[1], el("small", { text: f[2] })]));
+    box.appendChild(el("button", { "class": "face" + (on ? " on" : ""), type: "button", "data-q": f[0], "aria-label": f[2] + ", " + f[0] + " of 5" }, [el("span", { "aria-hidden": "true", text: f[1] }), el("small", { "aria-hidden": "true", text: f[2] })]));
   });
   var info = "";
   if (e && e.quality) {
@@ -629,7 +689,7 @@ function updateBadges() {
 function buildFormStatics() {
   var fb = $("formFaces");
   FACES.forEach(function (f) {
-    fb.appendChild(el("button", { "class": "face", type: "button", "data-q": f[0] }, [f[1], el("small", { text: f[2] })]));
+    fb.appendChild(el("button", { "class": "face", type: "button", "data-q": f[0], "aria-label": f[2] + ", " + f[0] + " of 5" }, [el("span", { "aria-hidden": "true", text: f[1] }), el("small", { "aria-hidden": "true", text: f[2] })]));
   });
   var ic = $("issueChips");
   ISSUES.forEach(function (x) { ic.appendChild(el("button", { "class": "chip", type: "button", "data-k": x[0], "data-t": "issues", text: x[1] })); });
@@ -716,8 +776,9 @@ function openSheet(ds) {
   $("sheet").classList.remove("hide");
   document.body.classList.add("lock");
   $("panel").scrollTop = 0;
+  dialogOpen("sheet");
 }
-function closeSheet() { $("sheet").classList.add("hide"); document.body.classList.remove("lock"); draft = null; }
+function closeSheet() { $("sheet").classList.add("hide"); document.body.classList.remove("lock"); draft = null; dialogClose("sheet"); }
 
 function commitForm() {
   if (!draft.quality) { $("qErr").classList.remove("hide"); $("formFaces").scrollIntoView({ block: "center" }); return; }
@@ -852,10 +913,10 @@ function showWhy(e) {
   var d = parseYmd(e.date);
   var poor = e.quality <= 3;
   if (e.quality === 3 && !whySleep(e).length) { toast("Saved"); return; }
-  body.appendChild(el("div", { "class": "whyhead" }, [
-    el("div", { "class": "big", text: face[1] }),
-    el("div", {}, [el("h3", { text: poor ? "About last night" : "So glad you slept well" }),
-      el("div", { "class": "sub", style: "margin:2px 0 0", text: DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate() })])
+  body.appendChild(el("div", { "class": "whyhero", style: "--hc:var(--q" + e.quality + ")" }, [
+    el("div", { "class": "big", "aria-hidden": "true", text: face[1] }),
+    el("h3", { text: poor ? "About last night" : "So glad you slept well" }),
+    el("div", { "class": "sub", text: DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate() })
   ]));
   if (poor) {
     body.appendChild(el("p", { "class": "lead", text: OPENERS[e.quality] || "Last night was okay, though not your best." }));
@@ -883,6 +944,21 @@ function showWhy(e) {
     if (tipSrc) { var tp = tipSrc.replace(/^Try /, ""); enc.push(el("p", { "class": "tip", text: "A small idea for tonight, if you feel like it: " + tp.charAt(0).toLowerCase() + tp.slice(1) })); }
     if (e.quality <= 2) enc.push(el("p", { text: "You have got this." }));
     body.appendChild(el("div", { "class": "why good big" }, enc));
+    if (e.quality <= 2) {
+      var bbtn = el("button", { "class": "btn alt", type: "button", "aria-expanded": "false", text: "Take a minute to breathe" });
+      var bbox = el("div", { "class": "bbox hide" }, [
+        el("div", { "class": "orb", "aria-hidden": "true" }),
+        el("div", { "class": "cue", "aria-hidden": "true" }, [el("span", { "class": "ci", text: "Breathe in" }), el("span", { "class": "co", text: "Breathe out" })]),
+        el("p", { "class": "sub", style: "margin:6px 0 0", text: "In slowly for 4 counts, then out for 6. Do a few rounds at your own pace." })
+      ]);
+      bbtn.addEventListener("click", function () {
+        var open = bbox.classList.toggle("hide") === false;
+        bbtn.setAttribute("aria-expanded", open ? "true" : "false");
+        bbtn.textContent = open ? "Hide breathing guide" : "Take a minute to breathe";
+        if (open) setTimeout(function () { try { bbox.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }, 60);
+      });
+      body.appendChild(el("div", { "class": "card breathe" }, [bbtn, bbox]));
+    }
     var now = new Date(), cutoff = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 14)), cnt = 0;
     Object.keys(data.entries).forEach(function (k) { var x = data.entries[k]; if (k >= cutoff && x.quality && x.quality <= 2) cnt++; });
     if (cnt >= 6) body.appendChild(el("p", { "class": "note", text: "You have had " + cnt + " poor nights in the last 2 weeks. That is worth talking to your doctor about. This diary is exactly what they like to see, and you can export it from Insights." }));
@@ -897,8 +973,9 @@ function showWhy(e) {
   $("whySheet").classList.remove("hide");
   document.body.classList.add("lock");
   $("whyPanel").scrollTop = 0;
+  dialogOpen("whySheet");
 }
-function closeWhy() { $("whySheet").classList.add("hide"); document.body.classList.remove("lock"); }
+function closeWhy() { $("whySheet").classList.add("hide"); document.body.classList.remove("lock"); dialogClose("whySheet"); }
 
 // ---------- insights ----------
 function flagsFor(e) {
@@ -909,6 +986,145 @@ function flagsFor(e) {
   return f;
 }
 function stdev(a) { if (a.length < 3) return null; var m = avg(a); return Math.sqrt(avg(a.map(function (x) { return (x - m) * (x - m); }))); }
+
+// ---------- insights charts ----------
+var trendRange = 30;
+function svgEl(tag, attrs) {
+  var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+  return n;
+}
+function dayShift(n) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n); }
+function trendCard(all) {
+  var card = el("div", { "class": "card trend" });
+  var head = el("div", { "class": "row" }, [el("h2", { text: "Your trend" })]);
+  var seg = el("div", { "class": "seg mini", role: "group", "aria-label": "Time range" });
+  [[14, "2 weeks"], [30, "30 days"], [90, "90 days"]].forEach(function (r) {
+    seg.appendChild(el("button", { type: "button", "data-v": String(r[0]), "class": r[0] === trendRange ? "on" : "", text: r[1] }));
+  });
+  head.appendChild(seg); card.appendChild(head);
+  var plot = el("div"), sum = el("p", { "class": "note" });
+  card.appendChild(plot); card.appendChild(sum);
+  function draw() {
+    plot.innerHTML = "";
+    var days = trendRange, W = 340, H = 170, pl = 40, pr = 10, pt = 10, pb = 24, pw = W - pl - pr, ph = H - pt - pb;
+    var X = function (i) { return pl + i * pw / (days - 1); };
+    var Y = function (q) { return pt + (5 - q) / 4 * ph; };
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img" });
+    [[1, "Awful"], [3, "Okay"], [5, "Great"]].forEach(function (g) {
+      svg.appendChild(svgEl("line", { x1: pl, x2: W - pr, y1: Y(g[0]), y2: Y(g[0]), style: "stroke:var(--line);stroke-width:1;stroke-dasharray:3 4" }));
+      var t = svgEl("text", { x: pl - 6, y: Y(g[0]) + 3, "text-anchor": "end", style: "fill:var(--muted);font-size:10px" }); t.textContent = g[1]; svg.appendChild(t);
+    });
+    var step = days <= 14 ? 2 : days <= 30 ? 7 : 15;
+    for (var k = days - 1; k >= 0; k -= step) {
+      var dd = dayShift(k), tx = svgEl("text", { x: X(days - 1 - k), y: H - 6, "text-anchor": "middle", style: "fill:var(--muted);font-size:10px" });
+      tx.textContent = MONTHS[dd.getMonth()].slice(0, 3) + " " + dd.getDate(); svg.appendChild(tx);
+    }
+    var pts = [], vals = [];
+    for (var i = 0; i < days; i++) {
+      var e = data.entries[ymd(dayShift(days - 1 - i))];
+      if (e && e.quality) { pts.push({ i: i, x: X(i), y: Y(e.quality), q: e.quality }); vals.push(e.quality); }
+    }
+    var segs = [], cur = [];
+    pts.forEach(function (pt2, n) { if (n && pt2.i - pts[n - 1].i > 3) { segs.push(cur); cur = []; } cur.push(pt2); });
+    if (cur.length) segs.push(cur);
+    var lo = Y(5), hi = Y(1), cl = function (v) { return Math.max(lo, Math.min(hi, v)); };
+    segs.forEach(function (sg) {
+      if (sg.length < 2) return;
+      var dpath = "M" + sg[0].x + " " + sg[0].y;
+      for (var n = 0; n < sg.length - 1; n++) {
+        var p0 = sg[n - 1] || sg[n], p1 = sg[n], p2 = sg[n + 1], p3 = sg[n + 2] || p2;
+        dpath += " C" + (p1.x + (p2.x - p0.x) / 6) + " " + cl(p1.y + (p2.y - p0.y) / 6) + " " + (p2.x - (p3.x - p1.x) / 6) + " " + cl(p2.y - (p3.y - p1.y) / 6) + " " + p2.x + " " + p2.y;
+      }
+      svg.appendChild(svgEl("path", { d: dpath, fill: "none", style: "stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" }));
+    });
+    var rad = days > 30 ? 3 : 4.5;
+    pts.forEach(function (pt2) { svg.appendChild(svgEl("circle", { cx: pt2.x, cy: pt2.y, r: rad, style: "fill:var(--q" + pt2.q + ");stroke:var(--surf);stroke-width:2" })); });
+    var prev = [];
+    for (var j = days; j < days * 2; j++) { var pe = data.entries[ymd(dayShift(j))]; if (pe && pe.quality) prev.push(pe.quality); }
+    var msg;
+    if (!vals.length) msg = "No nights logged in this time range yet.";
+    else {
+      msg = "Average " + r1(avg(vals)) + " across " + vals.length + (vals.length === 1 ? " night" : " nights") + ".";
+      if (prev.length >= 3) {
+        var df = avg(vals) - avg(prev);
+        msg += Math.abs(df) < 0.15 ? " About the same as the period before." : " That is " + (df > 0 ? "up " : "down ") + r1(Math.abs(df)) + " from the period before.";
+      }
+    }
+    svg.setAttribute("aria-label", "Sleep quality trend, last " + days + " days. " + msg);
+    plot.appendChild(svg); sum.textContent = msg;
+  }
+  seg.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    trendRange = +b.getAttribute("data-v");
+    Array.prototype.forEach.call(seg.children, function (x) { x.classList.toggle("on", x === b); });
+    draw();
+  });
+  draw();
+  return card;
+}
+function heatCard(all) {
+  var card = el("div", { "class": "card" }, [el("h2", { text: "Last 12 weeks" }), el("p", { "class": "sub", text: "One square per morning. Oldest week is on the left." })]);
+  var now = new Date(), dow = now.getDay(), grid = el("div", { "class": "hm" }), logged = 0, total = 0, r, w;
+  var names = ["S", "M", "T", "W", "T", "F", "S"];
+  for (r = 0; r < 7; r++) {
+    grid.appendChild(el("div", { "class": "hl", "aria-hidden": "true", text: names[r] }));
+    for (w = 11; w >= 0; w--) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow - 7 * w + r);
+      var ds = ymd(d), cell = el("div", { "class": "hc", "aria-hidden": "true" });
+      if (ds > todayStr()) cell.className = "hc nf";
+      else {
+        total++;
+        var e = data.entries[ds];
+        if (e && e.quality) { logged++; cell.style.background = "var(--q" + e.quality + ")"; }
+      }
+      grid.appendChild(cell);
+    }
+  }
+  grid.setAttribute("role", "img");
+  grid.setAttribute("aria-label", "Heat map of the last 12 weeks. " + logged + " of " + total + " nights logged.");
+  card.appendChild(grid);
+  var by = [[], [], [], [], [], [], []], cut = ymd(dayShift(84));
+  all.forEach(function (e) { if (e.date >= cut) by[parseYmd(e.date).getDay()].push(e.quality); });
+  var rows = [];
+  by.forEach(function (a, i) { if (a.length >= 3) rows.push({ i: i, a: avg(a) }); });
+  if (rows.length >= 4) {
+    rows.sort(function (x, y) { return y.a - x.a; });
+    var bestD = rows[0], worstD = rows[rows.length - 1];
+    if (bestD.a - worstD.a >= 0.5) card.appendChild(el("p", { "class": "note", text: "You tend to sleep best on " + DAYS[bestD.i] + " mornings (average " + r1(bestD.a) + ") and roughest on " + DAYS[worstD.i] + " mornings (average " + r1(worstD.a) + ")." }));
+  }
+  return card;
+}
+function bestNightCard(all) {
+  if (all.length < 5) return null;
+  var top = Math.max.apply(null, all.map(function (e) { return e.quality; }));
+  if (top < 4) return null;
+  var facts = function (e) {
+    var out = [];
+    (e.factors || []).forEach(function (k) { if (HELPERS[k]) out.push(LABELS[k]); });
+    if (e.detailed && !(e.caffeine > 0)) out.push("No caffeine after noon");
+    if (e.stress >= 1 && e.stress <= 2) out.push("Low stress day");
+    return out;
+  };
+  var c = all.filter(function (e) { return e.quality === top; });
+  c.sort(function (a, b) { return (facts(b).length - facts(a).length) || (a.date < b.date ? 1 : -1); });
+  var e = c[0], f = facts(e), d = parseYmd(e.date);
+  var card = el("div", { "class": "card best" }, [el("h2", { text: "Your best night so far" })]);
+  card.appendChild(el("div", { "class": "bh" }, [
+    el("div", { "class": "big", "aria-hidden": "true", text: FACES[e.quality - 1][1] }),
+    el("div", {}, [el("b", { text: DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate() }),
+      el("span", { "class": "sub", style: "margin:0", text: FACES[e.quality - 1][2] + (typeof e.minutes === "number" ? " · " + fmtHours(e.minutes) + " asleep" : "") })])
+  ]));
+  var ph = phaseForNight(e.date);
+  var chips = f.slice();
+  if (ph) chips.push("Cycle: " + CY[ph][0]);
+  chips.push("Moon: " + moonInfo(e.date).name);
+  var ctx = el("div", { "class": "ctx" });
+  chips.forEach(function (t) { ctx.appendChild(el("span", { text: t })); });
+  card.appendChild(ctx);
+  card.appendChild(el("p", { "class": "note", text: e.detailed ? "This is what was true that day. It is not proof of cause, but it may be worth repeating." : "Fill in what the day was like on great nights and I can show what may have helped." }));
+  return card;
+}
 
 function renderInsights() {
   var box = $("viewIns"); box.innerHTML = "";
@@ -929,19 +1145,10 @@ function renderInsights() {
   if (mins.length) sum.appendChild(el("p", { "class": "note", text: "Average time asleep: " + fmtHours(avg(mins)) + " (" + mins.length + " nights with times)." }));
   box.appendChild(sum);
 
-  // last 14 days
-  var chartCard = el("div", { "class": "card" }, [el("h2", { text: "Last 14 days" })]);
-  var chart = el("div", { "class": "chart" });
+  box.appendChild(trendCard(all));
+  var bn = bestNightCard(all); if (bn) box.appendChild(bn);
+  box.appendChild(heatCard(all));
   var now = new Date();
-  for (var i = 13; i >= 0; i--) {
-    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-    var e = data.entries[ymd(d)];
-    var bar = el("div");
-    if (e && e.quality) { bar.style.height = (e.quality * 20) + "%"; bar.style.background = "var(--q" + e.quality + ")"; }
-    chart.appendChild(el("div", { "class": "bar" }, [bar, el("span", { text: String(d.getDate()) })]));
-  }
-  chartCard.appendChild(chart);
-  box.appendChild(chartCard);
 
   // common problems (last 30 days)
   var cutoff = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 30));
@@ -1146,6 +1353,75 @@ function exportCsv() {
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
 
+// ---------- polish: haptics, dialogs, pressed state ----------
+function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function popEl(n) {
+  if (!n) return;
+  n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop");
+  n.addEventListener("animationend", function () { n.classList.remove("pop"); }, { once: true });
+}
+var focusMap = {};
+function setInert(on) {
+  ["header", "main", "nav.tabs"].forEach(function (sel) {
+    var n = document.querySelector(sel);
+    if (n) { if (on) n.setAttribute("inert", ""); else n.removeAttribute("inert"); }
+  });
+}
+function dialogOpen(id) {
+  focusMap[id] = document.activeElement;
+  setInert(true);
+  var p = $(id).querySelector(".panel");
+  p.setAttribute("tabindex", "-1");
+  setTimeout(function () { try { p.focus({ preventScroll: true }); } catch (e) {} }, 30);
+}
+function dialogClose(id) {
+  if (!document.querySelector(".sheet:not(.hide)")) setInert(false);
+  var f = focusMap[id]; focusMap[id] = null;
+  if (f && f.focus && document.body.contains(f) && f.offsetParent !== null) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+}
+var pressTimer = 0;
+function syncPressed() {
+  Array.prototype.forEach.call(document.querySelectorAll(".face,.chip:not(.act),.seg button"), function (b) {
+    var v = b.classList.contains("on") ? "true" : "false";
+    if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v);
+  });
+}
+
+// ---------- welcome ----------
+var WELCOME_KEY = "sleepjournal.welcome", wIdx = 0;
+var SLIDES = [
+  ["🌙", "Welcome", "A calm place to notice how you sleep. Each morning, tap the face that fits last night. That is all you have to do."],
+  ["🧠", "Add the day if you like", "When you have a minute, open a night and tap anything that applies, like stress, caffeine or screens before bed. Skip whatever you want."],
+  ["💡", "See what helps", "After a few nights, Insights shows patterns that repeat, with gentle notes about your cycle and the moon. Everything saves on this phone and syncs to your own sheet."]
+];
+function renderWelcome() {
+  var sl = SLIDES[wIdx], last = wIdx === SLIDES.length - 1, pn = $("wPanel");
+  pn.innerHTML = "";
+  pn.appendChild(el("div", { "class": "wemoji", "aria-hidden": "true", text: sl[0] }));
+  pn.appendChild(el("h3", { id: "wTitle", text: sl[1] }));
+  pn.appendChild(el("p", { text: sl[2] }));
+  var dots = el("div", { "class": "wdots", "aria-hidden": "true" });
+  SLIDES.forEach(function (x, i) { dots.appendChild(el("span", { "class": i === wIdx ? "on" : "" })); });
+  pn.appendChild(dots);
+  var row = el("div", { "class": "wbtns" });
+  if (!last) row.appendChild(el("button", { "class": "link", type: "button", id: "wSkip", text: "Skip" }));
+  row.appendChild(el("button", { "class": "btn", type: "button", id: "wNext", text: last ? "Get started" : "Next" }));
+  pn.appendChild(row);
+  $("wNext").onclick = function () { if (last) closeWelcome(); else { wIdx++; renderWelcome(); $("wNext").focus(); } };
+  if (!last) $("wSkip").onclick = closeWelcome;
+}
+function openWelcome() {
+  wIdx = 0; renderWelcome();
+  $("welcome").classList.remove("hide");
+  dialogOpen("welcome");
+  setTimeout(function () { var n = $("wNext"); if (n) n.focus(); }, 60);
+}
+function closeWelcome() {
+  try { localStorage.setItem(WELCOME_KEY, "1"); } catch (e) {}
+  $("welcome").classList.add("hide");
+  dialogClose("welcome");
+}
+
 // ---------- sync ----------
 var syncing = false, again = false, lastSyncError = "";
 var LAST_KEY = "sleepjournal.lastsync", lastSync = 0;
@@ -1225,6 +1501,8 @@ function setTab(t) {
   $("viewIns").classList.toggle("hide", t !== "ins");
   $("tabCal").classList.toggle("on", t === "cal");
   $("tabIns").classList.toggle("on", t === "ins");
+  $("tabCal").setAttribute("aria-current", t === "cal" ? "page" : "false");
+  $("tabIns").setAttribute("aria-current", t === "ins" ? "page" : "false");
   if (t === "ins") renderInsights();
   window.scrollTo(0, 0);
 }
@@ -1238,9 +1516,25 @@ function bind() {
     e.quality = +b.getAttribute("data-q");
     e.updated = Date.now();
     saveEntry(e);
+    popEl($("quickFaces").querySelector(".face.on"));
     toast(e.quality <= 3 && !e.detailed ? "Logged. Add details to see why." : "Logged");
   });
   $("quickMore").onclick = function () { openSheet(todayStr()); };
+  $("tour").onclick = openWelcome;
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest(".face,.chip,.seg button,.btn,nav.tabs button,.cell")) buzz(10);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    if (!$("welcome").classList.contains("hide")) closeWelcome();
+    else if (!$("whySheet").classList.contains("hide")) closeWhy();
+    else if (!$("sheet").classList.contains("hide")) closeSheet();
+  });
+  new MutationObserver(function () {
+    if (pressTimer) return;
+    pressTimer = requestAnimationFrame(function () { pressTimer = 0; syncPressed(); });
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+  syncPressed();
   $("nudge").addEventListener("click", function (ev) {
     if (ev.target.id === "nudgeNo") { try { localStorage.setItem(NUDGE_KEY, todayStr()); } catch (e) {} renderNudge(); return; }
     var c = ev.target.closest(".chip"); if (c) openSheet(c.getAttribute("data-d"));
@@ -1263,6 +1557,7 @@ function bind() {
     var b = ev.target.closest(".face"); if (!b) return;
     draft.quality = +b.getAttribute("data-q");
     Array.prototype.forEach.call($("formFaces").children, function (x) { x.classList.toggle("on", x === b); });
+    popEl(b);
     $("issueCard").classList.toggle("hide", draft.quality > 3);
     $("qErr").classList.add("hide");
   });
@@ -1327,6 +1622,7 @@ renderAll();
 setStatus(SCRIPT_URL ? "busy" : "local");
 sync();
 fetchCycle();
+try { if (!Object.keys(data.entries).length && !localStorage.getItem(WELCOME_KEY)) openWelcome(); } catch (e) {}
 })();
 </script>
 </body>
